@@ -1,0 +1,70 @@
+SONRISASANA - PROYECTO BASE EP3
+================================
+
+Ejecución: clase cl.duoc.sonrisasana.Launcher (o mvn javafx:run).
+Mientras no asignes tu implementación de TratamientoDAO, la ventana se abre
+y el área de mensajes indica que aún no hay una implementación asignada.
+
+
+ESTRUCTURA
+----------
+cl.duoc.sonrisasana
+  Launcher, App              Inicio de la aplicación (no modificar).
+  model/                     Tratamiento, Ortodoncia, Implante, Financiable (no modificar).
+  dao/                       TratamientoDAO y PersistenciaException (no modificar).
+  conexion/ConexionBD        Datos de conexión: COMPLETAR.
+  controller/MainController  Controlador de la ventana: asignar el DAO
+                             (marca "EP3"); no modificar el resto.
+resources/cl/duoc/sonrisasana/view
+  main-view.fxml             Ventana principal (no modificar).
+pom.xml                      Agregar el conector JDBC (marca "EP3").
+scripts/                     sonrisasana_mysql.sql y sonrisasana_oracle.sql:
+                             ejecuta el de tu motor (no modificar).
+
+
+MODELO
+------
+Tratamiento (abstracta)
+  int getId() / void setId(int id)              0 mientras no está almacenado.
+  String getDescripcion() / setDescripcion(String)No nulo ni vacío.
+  int getSesiones() / setSesiones(int)          Entre 1 y 12.
+  int getDuracion() / setDuracion(int)          Mayor que cero.
+  String getTipo()                              "Ortodoncia" o "Implante".
+  double calcularCostoTratamiento()            Costo del tratamiento, en pesos.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
+
+Ortodoncia extends Tratamiento implements Financiable
+  Ortodoncia(String descripcion, int sesiones, int duracion, String brackets, boolean planPrevio, boolean financiamiento)
+  String getBrackets() / setBrackets(String)    No nulo ni vacío.
+  boolean isPlanPrevio() / setPlanPrevio(boolean)
+  boolean isFinanciamiento() / setFinanciamiento(boolean)
+  Costo: $85.000; +15% si el paciente no cuenta con plan dental previo.
+
+Implante extends Tratamiento
+  Implante(String descripcion, int sesiones, int duracion, boolean coronaPorcelana)
+  boolean isCoronaPorcelana() / setCoronaPorcelana(boolean)
+  Costo: $350.000; +20% si incluye corona de porcelana.
+
+Financiable (interfaz)
+  boolean isFinanciamiento()
+  void setFinanciamiento(boolean)
+
+
+ACCESO A DATOS
+--------------
+TratamientoDAO (interfaz)
+  List<Tratamiento> obtenerTodos()   Todos los registros, cada uno como Ortodoncia o
+                             Implante, con todos sus datos y su id.
+  void insertar(Tratamiento x)       Guarda un registro nuevo (el id lo genera la BD).
+  void actualizar(Tratamiento x)     Modifica el registro con el mismo id.
+  void eliminar(int id)      Elimina el registro con ese id.
+  Todas lanzan PersistenciaException si la operación no puede completarse.
+
+PersistenciaException(String mensaje)
+PersistenciaException(String mensaje, Throwable causa)
+  La ventana muestra getMessage() en el área de mensajes.
+
+ConexionBD
+  static Connection getConnection() throws SQLException
+  Entrega una conexión abierta con los datos URL, USUARIO y CLAVE.
+  Quien la utiliza debe cerrarla.
