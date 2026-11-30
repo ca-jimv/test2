@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.autofix.controller.MainController"
+      spacing="12" prefWidth="1003" prefHeight="532" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Taller Mecánico AutoFix — Registro de vehículos" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario -->
+        <VBox spacing="10" prefWidth="340" minWidth="340">
+            <Label text="Datos generales" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Marca" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtMarca" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Año" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtAnioFabricacion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Kilometraje" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtKilometraje" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos del auto"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Modelo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtModelo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+            <CheckBox fx:id="chkGarantiaFabrica" text="Garantía de fábrica vigente"/>
+            <CheckBox fx:id="chkGarantiaActiva" text="Garantía activa"/>
+
+            <Separator/>
+            <Label text="Datos del furgón"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Capacidad (ton)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCapacidadCarga" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                        prefWidth="130" onAction="#onRegistrar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Tabla -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="77"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="103"/>
+                    <TableColumn fx:id="colAnioFabricacion" text="Año" prefWidth="77"/>
+                    <TableColumn fx:id="colKilometraje" text="Kilometraje" prefWidth="120"/>
+                    <TableColumn fx:id="colCosto" text="Costo del servicio" prefWidth="180"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
