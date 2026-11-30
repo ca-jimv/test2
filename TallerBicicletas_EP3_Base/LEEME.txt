@@ -1,0 +1,70 @@
+TALLERBICICLETAS - PROYECTO BASE EP3
+=====================================
+
+Ejecución: clase cl.duoc.tallerbicicletas.Launcher (o mvn javafx:run).
+Mientras no asignes tu implementación de BicicletaDAO, la ventana se abre
+y el área de mensajes indica que aún no hay una implementación asignada.
+
+
+ESTRUCTURA
+----------
+cl.duoc.tallerbicicletas
+  Launcher, App              Inicio de la aplicación (no modificar).
+  model/                     Bicicleta, BicicletaElectrica, BicicletaMontanya, ConGarantiaExtendida (no modificar).
+  dao/                       BicicletaDAO y PersistenciaException (no modificar).
+  conexion/ConexionBD        Datos de conexión: COMPLETAR.
+  controller/MainController  Controlador de la ventana: asignar el DAO
+                             (marca "EP3"); no modificar el resto.
+resources/cl/duoc/tallerbicicletas/view
+  main-view.fxml             Ventana principal (no modificar).
+pom.xml                      Agregar el conector JDBC (marca "EP3").
+scripts/                     tallerbicicletas_mysql.sql y tallerbicicletas_oracle.sql:
+                             ejecuta el de tu motor (no modificar).
+
+
+MODELO
+------
+Bicicleta (abstracta)
+  int getId() / void setId(int id)              0 mientras no está almacenado.
+  String getCodigo() / setCodigo(String)        No nulo ni vacío.
+  int getAnioFabricacion() / setAnioFabricacion(int)Entre 2000 y 2026.
+  double getPeso() / setPeso(double)            Mayor que cero.
+  String getTipo()                              "Bicicleta Eléctrica" o "Bicicleta de Montaña".
+  double calcularCostoMantencion()            Costo de mantención, en pesos.
+  Los set lanzan IllegalArgumentException con un mensaje si el dato es inválido.
+
+BicicletaElectrica extends Bicicleta implements ConGarantiaExtendida
+  BicicletaElectrica(String codigo, int anioFabricacion, double peso, int autonomia, boolean bateriaCertificada, boolean garantiaExtendida)
+  int getAutonomia() / setAutonomia(int)        Mayor que cero.
+  boolean isBateriaCertificada() / setBateriaCertificada(boolean)
+  boolean isGarantiaExtendida() / setGarantiaExtendida(boolean)
+  Costo: $45.000; +25% si la batería no está certificada.
+
+BicicletaMontanya extends Bicicleta
+  BicicletaMontanya(String codigo, int anioFabricacion, double peso, int suspensiones)
+  int getSuspensiones() / setSuspensiones(int)  Mayor o igual que cero.
+  Costo: $30.000; +15% si tiene más de una suspensión.
+
+ConGarantiaExtendida (interfaz)
+  boolean isGarantiaExtendida()
+  void setGarantiaExtendida(boolean)
+
+
+ACCESO A DATOS
+--------------
+BicicletaDAO (interfaz)
+  List<Bicicleta> obtenerTodos()   Todos los registros, cada uno como BicicletaElectrica o
+                             BicicletaMontanya, con todos sus datos y su id.
+  void insertar(Bicicleta x)       Guarda un registro nuevo (el id lo genera la BD).
+  void actualizar(Bicicleta x)     Modifica el registro con el mismo id.
+  void eliminar(int id)      Elimina el registro con ese id.
+  Todas lanzan PersistenciaException si la operación no puede completarse.
+
+PersistenciaException(String mensaje)
+PersistenciaException(String mensaje, Throwable causa)
+  La ventana muestra getMessage() en el área de mensajes.
+
+ConexionBD
+  static Connection getConnection() throws SQLException
+  Entrega una conexión abierta con los datos URL, USUARIO y CLAVE.
+  Quien la utiliza debe cerrarla.
